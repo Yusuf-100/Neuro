@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>區段 6｜神經學 Neurology 零基礎速成教學網站</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="btn-home" title="回到總覽首頁">
+        <span class="brand-badge">M4 NEURO</span>
+        <div>
+          <div class="brand-title">神經學 21 堂課｜零基礎速成＆考前攻略</div>
+          <div class="brand-sub">依 118 級授課內容 × 考古風向三類別 × 英文縮寫即時雙語標示</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="btn-toggle-abbr" title="切換是否在內文自動展開英文原文與中文">🔤 內文展開縮寫：關</button>
+        <button class="btn-ghost" id="btn-open-dict" title="查詢全神經學 21 堂課醫學縮寫">📖 縮寫總字典</button>
+        <div class="progress-pill" id="global-progress">已學會 0 / 21 堂</div>
+        <button class="btn-ghost" id="btn-back-home" style="display:none;">← 回總覽看板</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="container">
+    <div class="loading-box">正在載入 21 堂神經學課程與醫學縮寫字典...</div>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox(event)">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox(event)">✕</button>
+      <img id="lightbox-img" src="" alt="醫學圖表放大檢視" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Global Abbreviation Dictionary Modal -->
+  <div id="dict-modal" class="lightbox hidden" onclick="closeDictModal(event)">
+    <div class="dict-modal-card" onclick="event.stopPropagation()">
+      <div class="dict-modal-head">
+        <div>
+          <h2 style="margin:0;font-size:20px;">📖 神經學全區段英文縮寫總字典</h2>
+          <div style="font-size:13px;color:var(--muted);">收錄全區段 540+ 個醫學縮寫英文原文與繁體中文解釋（自動標註跨堂多義語境）</div>
+        </div>
+        <button class="lightbox-close" style="position:static;" onclick="closeDictModal(event)">✕</button>
+      </div>
+      <input id="dict-search-input" type="text" class="dict-search" placeholder="🔍 輸入縮寫、英文原文或中文關鍵字搜尋（如 AQP4, McDonald, ARIA, OPLL, SeLECTS）..." />
+      <div id="dict-modal-body" class="dict-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Abbreviation Popover -->
+  <div id="abbr-popover" class="abbr-popover hidden"></div>
+
+  <!-- Zero-CORS offline data loading -->
+  <script>
+    window.NEURO_CATALOG = [];
+    window.NEURO_LECTURES = {};
+    window.NEURO_ABBR = { global: {}, overrides: {} };
+  </script>
+  <script src="data/abbreviations.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="data/lec_01.js"></script>
+  <script src="data/lec_02.js"></script>
+  <script src="data/lec_03.js"></script>
+  <script src="data/lec_04.js"></script>
+  <script src="data/lec_05.js"></script>
+  <script src="data/lec_06.js"></script>
+  <script src="data/lec_07.js"></script>
+  <script src="data/lec_08.js"></script>
+  <script src="data/lec_09.js"></script>
+  <script src="data/lec_10.js"></script>
+  <script src="data/lec_11.js"></script>
+  <script src="data/lec_12.js"></script>
+  <script src="data/lec_13.js"></script>
+  <script src="data/lec_14.js"></script>
+  <script src="data/lec_15.js"></script>
+  <script src="data/lec_16.js"></script>
+  <script src="data/lec_17.js"></script>
+  <script src="data/lec_18.js"></script>
+  <script src="data/lec_19.js"></script>
+  <script src="data/lec_20.js"></script>
+  <script src="data/lec_21.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
